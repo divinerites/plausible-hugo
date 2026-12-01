@@ -1,32 +1,52 @@
 [params.plausible]
    enable = false
-   # --- MANDATORY Domain name
+   # --- v1 script - MANDATORY Domain name
+   # ---------------------------------------------------
    # domain = "my-plausible-domain-id-dashboard"
-   # --- Hash-based routing
-   # hash_based_routing = true
+
    # --- Outboundlink goal
    # outbound_link = false
-   # --- Track donwloaded files
+   # --- Track downloaded files
    # file_downloads = true
    # file_downloads_types = "sh,run"
+
+   # --- v2 script - New Plausible script (pa-<id>.js + plausible.init) : set the id given by Plausible
+   # ---------------------------------------------------
+   # --- (Site settings > Site installation). Without script_id, the v1 script is used.
+   # script_id = "pa-XXXXXXXXXXXXXXXXXXXXX"
+
+   # --- Global Options - v1 & v2 script
+   # ---------------------------------------------------
+
    # --- Manage Adblockers
-   # custom_js_domain = "stats.mydomain.org"   # Deprecated -> please use proxying
    # proxy_netlify = false
+
+   # --- Hash-based routing
+   # hash_based_routing = true
+
    # --- Self hosting
    # selfhosted_domain = "myownplausible.mydomain.org"
+
    # --- Write public dashboard url in source
    # public_dashboard = true
+   # Use domain = "my-plausible-domain-id-dashboard" in v1 & v2
    # --- For embeded dashboard
    # dash_disable = false
    # dash_link = "https://plausible.io/share/yourdomain?auth=AZE1234RTYUOP67"
    # dash_theme = ""
    # dash_bgcolor = ""
+
    # -- debug mode
    # debug = false
+
    # -- remove console tip for giving a star on github
    # gitstar = false
+
+   # --- DEPRECATED
+   # custom_js_domain is fully Deprecated -> please use proxying
+
 [params.plausible_version]
-   id = "1.22.3"
+   id = "2.0.0"
 
 # site.Sites.Default, used since v1.21.0, shipped in Hugo 0.126.3.
 [module]

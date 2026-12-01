@@ -1,3 +1,16 @@
+{{- if site.Params.plausible.script_id -}}
+
+{{/* --- v2 : redirections du script pa-<id>.js (si script_id) */}}
+{{- /* ----- */ -}}
+# Redirects for plausible.io & github.com/divinerites/plausible-hugo
+{{ $host := default "plausible.io" site.Params.plausible.selfhosted_domain -}}
+/misc/js/{{ site.Params.plausible.script_id }}.js https://{{ $host }}/js/{{ site.Params.plausible.script_id }}.js 200
+/misc/api/event https://{{ $host }}/api/event 200
+
+{{- else -}}
+
+{{/* --- v1 : redirections du script legacy script.<ext>.js (sans script_id) */}}
+{{- /* ----- */ -}}
 # Redirects for plausible.io & github.com/divinerites/plausible-hugo
 {{ $downloads := "" -}}
 {{ $outbound := "" -}}
@@ -15,3 +28,4 @@
 {{ $remote := printf "script%s%s%s" $downloads $outbound $hash -}}
 /misc/js/{{ $local }}.js https://plausible.io/js/{{ $remote }}.js 200
 /misc/api/event https://plausible.io/api/event 200
+{{ end -}}

@@ -1,0 +1,7 @@
+# hugo --environment legacy : same site with the v1 script (no script_id)
+[params.plausible]
+  script_id = ""
+  domain = "example.com"
+  outbound_link = true
+  file_downloads = true
+  hash_based_routing = true

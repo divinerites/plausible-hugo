@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }}</title>
+  {{ partial "plausible_head.html" . }}
+</head>
+<body>{{ block "main" . }}{{ end }}</body>
+</html>

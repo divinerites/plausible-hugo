@@ -5,47 +5,14 @@ license: GPLv3
 licenselink: https://www.gnu.rg/licenses/gpl-3.0.html
 description: Integration between plausible.io and gohugo.io
 homepage: https://github.com/divinerites/plausible-hugo
-version: 1.22.3
+version: 2.0.0
 tags:
   - component
   - plausible.io
   - analytics
   - gohugo.io
 features:
-  - easy integration for plausible.io (self hosted) and gohugo.io (v1.0.1)
-  - add option for selfhosting (v1.1.0)
-  - add front-matter option whether the current page should be tracked (v1.2.0)
-  - Add option for writing public plausible dashboard URL in comments (v1.3.0)
-  - Add warning for adding domain to CSP in HTML comments (v1.4.0)
-  - Improve _headers domains with a partial (v1.4.1)
-  - Check variables & module versions (v1.5.0)
-  - Add front matter parameter plausible_custom_goal for specific page’s + specific custom goals (v1.6.0)
-  - Add debug option while in server mode (v1.6.0).
-  - Bump version (module problems) (v1.6.1)
-  - Upgrade script-src CSP reporting because of inline script (v1.7.0)
-  - Revert to unsafe-inline (v1.7.6)
-  - Add option for Outbound Links custom goal (v1.8.0)
-  - Add Preconnect to required origins (v1.8.1)
-  - Add embeded Plausible dashboard in your Hugo site (v1.9.0)
-  - Add Plausible dashboard switch (v1.9.1)
-  - Add Proxying Plausible through Netlify (1.10.0) + refactoring
-  - Add 404 custom event (1.11.0)
-  - Replace 200 with 202 for the event (1.12.0) to follow plausible change method.
-  - Use only defer to follow plausible.io advice (1.13.0)
-  - Remove params example to manage new "Deep merge of theme Params" in hugo v0.84.0 (1.14.0)
-  - Add console hint for giving a star on github (1.15.0)
-  - Replace 202 with 200 for the event (1.16.0) to follow new Netlify/plausible method.
-  - Add file download tracking (1.17.0). Thanks to marcbull.
-  - Add Hash-based routing (1.18.0). Thanks to Mike perryao.
-  - Update script name to uptodate documentation = script.js (1.19.0)
-  - Correct a bug in netlify redirect for outbound-links (1.19.3)
-  - Remove the stupid false logic for netlify/outbound-link bug (1.19.6)
-  - Manage site.IsServer deprecation (1.20.0)
-  - Manage .Sites.First deprecation. Thanks to @marcbull (1.21.0)
-  - Solve issue 23 - safeURL for port in URL (1.22.0)
-  - Fix Netlify proxy redirects for every script extension combination (1.22.3)
-  - Declare the minimum Hugo version as 0.126.3 (1.22.3)
-  - Fix README examples for params.plausible, hash routing, and the proxy script name (1.22.3)
+  - See CHANGELOG.md for the version history
 
 min_version: 0.126.3
 author:

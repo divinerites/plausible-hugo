@@ -1,0 +1,3 @@
+# hugo --environment proxy : same site, behind the Netlify proxy
+[params.plausible]
+  proxy_netlify = true

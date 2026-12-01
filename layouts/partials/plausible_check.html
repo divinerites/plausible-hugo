@@ -2,12 +2,12 @@
 {{- if isset site.Params.plausible "analytics" }}
    {{- $_text := "plausible-hugo module : Upgrade your config.toml; You have trace of v1.0.0 in [params.plausible.analytics] : %s" }}
    {{- errorf $_text site.Params.plausible.analytics }}
-{{- end }}
+{{- end }}{{/* --- v1 : domain is mandatory without script_id */}}{{/* ----- */}}
 <!-- Version > v1.1.0 check -->
-{{- if not (isset site.Params.plausible "domain") }}
+{{- if and (not site.Params.plausible.script_id) (not (isset site.Params.plausible "domain")) }}
    {{- $_text := "plausible-hugo module : Upgrade your config.toml; You need [params.plausible.domain] : %s" }}
    {{- errorf $_text "your-plausible-domain-id" }}
-{{- end }}
+{{- end }}{{/* --- Deprecated : custom_js_domain (v1 warning, ignored in v2) */}}{{/* ----- */}}
 <!-- Check deprecated custom_js_domain > v2.0.0 -->
 {{- if isset site.Params.plausible "custom_js_domain" }}
    {{- $_text := "plausible-hugo module : `custom_js_domain` %s is now deprecated. Use `proxy_netlify` instead and follow instruction for easy setup." }}

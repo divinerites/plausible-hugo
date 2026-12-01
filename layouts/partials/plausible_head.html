@@ -1,6 +1,62 @@
 <!-- Check for config.toml in sync with the used variable in this version -->
 {{- partial "plausible_check.html" . }}
 
+{{- if site.Params.plausible.script_id }}
+
+{{/* --- v2 : nouveau script pa-<id>.js + plausible.init (si script_id) */}}
+{{/* ----- */}}
+{{- if and (site.Params.plausible.enable) (not .Params.plausible_do_not_track) }}
+
+    {{/* Adresse du script et options de plausible.init */}}
+    {{- $host := default "plausible.io" site.Params.plausible.selfhosted_domain }}
+    {{- $src := printf "https://%s/js/%s.js" $host site.Params.plausible.script_id }}
+    {{- $options := dict }}
+    {{- if site.Params.plausible.proxy_netlify }}
+        {{- $src = printf "/misc/js/%s.js" site.Params.plausible.script_id }}
+        {{- $options = merge $options (dict "endpoint" "/misc/api/event") }}
+    {{- end }}
+    {{- if site.Params.plausible.hash_based_routing }}
+        {{- $options = merge $options (dict "hashBasedRouting" true) }}
+    {{- end }}
+    {{- if and hugo.IsServer site.Params.plausible.debug }}
+        {{- $options = merge $options (dict "captureOnLocalhost" true) }}
+    {{- end }}
+
+    {{/* Script et initialisation */}}
+    {{- if not site.Params.plausible.proxy_netlify }}
+        <link rel="preconnect" href="https://{{ $host | safeURL }}">
+    {{- end }}
+    {{- if and hugo.IsServer (not site.Params.plausible.debug) }}
+        {{/* hugo server sans debug : pas de statistiques */}}
+        {{- printf "<!-- Dev mode : We do not load plausible script to avoid bloating your stats -->" | safeHTML }}
+    {{- else }}
+        <script async src="{{ $src | safeURL }}"></script>
+    {{- end }}
+    <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init({{ if $options }}{{ $options | jsonify | safeJS }}{{ end }})</script>
+
+    {{/* CSP et URL publique (partials inchangés) */}}
+    {{- partialCached "plausible_head_csp.html" (dict "context" . "domain" $host) }}
+    {{- partialCached "plausible_head_public_url.html" (dict "context" . "domain" $host) }}
+
+    {{/* Custom goals et page 404 */}}
+    {{- $js := partial "plausible_js.html" . | string }}
+    {{- if or (trim $js " \t\r\n") .Params.plausible_custom_goal }}
+    <script>
+        {{- $js | safeJS }}
+        {{- with .Params.plausible_custom_goal }}
+            plausible('{{ . | safeJS }}');
+        {{- end }}
+    </script>
+    {{- end }}
+    {{- if eq .Page.Kind "404" }}
+    <script>plausible("404",{ props: { path: document.location.pathname } });</script>
+    {{- end }}
+{{- end }}
+
+{{- else }}
+
+{{/* --- v1 : script legacy script.<ext>.js + data-domain (sans script_id) */}}
+{{- /* ----- */ -}}
 <!-- Compute the DOMAIN name -->
 {{- $pio_http       := "https://" }}
 {{- $pio_js         := "/js/"}}
@@ -79,18 +135,22 @@
 
     <!-- For custom goals/events -->
     <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+    {{- $js := partial "plausible_js.html" . | string }}
+    {{- if or (trim $js " \t\r\n") .Params.plausible_custom_goal }}
     <script>
         /* Create a unique script for all the onclick */
-        {{- partial "plausible_js.html" . | safeJS }}
+        {{- $js | safeJS }}
         /* Manage custom goals by entering a page */
         /* if parameter "plausible_custom_goal" is set */
         {{- with .Params.plausible_custom_goal }}
             plausible('{{ . | safeJS }}');
         {{- end }}
     </script>
+    {{- end }}
 
     <!-- For 404 page -->
     {{- if eq .Page.Kind "404" }}
     <script>plausible("404",{ props: { path: document.location.pathname } });</script>
     {{- end }}
+{{- end }}
 {{- end }}

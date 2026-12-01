@@ -1,0 +1,1 @@
+{{ partial "plausible_redirects_netlify.html" . }}
