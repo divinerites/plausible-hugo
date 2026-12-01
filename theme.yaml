@@ -2,7 +2,7 @@
 
 name: Plausible Hugo
 license: GPLv3
-licenselink: https://www.gnu.rg/licenses/gpl-3.0.html
+licenselink: https://www.gnu.org/licenses/gpl-3.0.html
 description: Integration between plausible.io and gohugo.io
 homepage: https://github.com/divinerites/plausible-hugo
 version: 2.0.0
