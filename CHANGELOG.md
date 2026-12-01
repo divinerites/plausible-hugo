@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- In v2 with `proxy_netlify`, the page loads `/misc/js/script.js` (the public name comes from `[params.plausible_defaults].proxy_script`, same convention as v1). `_redirects` maps that path to `https://plausible.io/js/<script_id>.js`. The `pa-` id no longer appears in the HTML, only in `_redirects`.
+- v1 mode and v2 without the proxy are unchanged.
+
 ## 2.0.0
 
 **Backward compatible.** The only change required to upgrade is the import path (`/v2`). A new Plausible script (one `pa-<id>.js` per site + `plausible.init`) is available, and enabled only when you set `script_id`. See the *Upgrading from v1 to v2* and *Migration to the new Plausible script (optional)* sections of the README.

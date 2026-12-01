@@ -46,7 +46,13 @@
    # custom_js_domain is fully Deprecated -> please use proxying
 
 [params.plausible_version]
-   id = "2.0.0"
+   id = "2.0.1"
+
+# --- v2 + proxy_netlify : public script name (same convention as v1)
+# ---------------------------------------------------
+# The pa- id is written only in _redirects, not in the HTML.
+[params.plausible_defaults]
+   proxy_script = "script"
 
 # site.Sites.Default, used since v1.21.0, shipped in Hugo 0.126.3.
 [module]

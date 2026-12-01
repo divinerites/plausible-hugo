@@ -123,15 +123,15 @@ What changes once `script_id` is set (see the parameter tables below) :
 | `outbound_link`, `file_downloads`, `file_downloads_types` | Ignored. Set them in your Plausible dashboard (*Site settings > Tracking*). You can remove them. |
 | `hash_based_routing` | Sets the `hashBasedRouting` option of `plausible.init`, no more `.hash` in the script name. |
 | `debug` | In `hugo server`, loads the script and sets the `captureOnLocalhost` option of `plausible.init`. |
-| `proxy_netlify` | The script is served as `/misc/js/pa-<id>.js`, events go to `/misc/api/event`, and `init` receives `endpoint`. |
+| `proxy_netlify` | The page loads `/misc/js/script.js` (generic name from the module config). Events go to `/misc/api/event`, and `init` receives `endpoint`. The `pa-` id is only in `_redirects`. |
 | `selfhosted_domain` | Used as the script and event host (also in `_redirects`). |
 | `enable`, `public_dashboard`, `dash_*`, `gitstar` | Unchanged. |
 | `plausible_do_not_track`, `plausible_custom_goal` (front matter) | Unchanged. |
 
-If you use `proxy_netlify`, the `plausible_redirects_netlify.html` partial generates the `pa-<id>.js` rule for you. If you wrote the 2 lines by hand, replace them :
+If you use `proxy_netlify`, the `plausible_redirects_netlify.html` partial generates the rule for you. The page requests the generic `/misc/js/script.js` ; the `pa-` id appears only in `_redirects`. If you wrote the 2 lines by hand, use :
 
 ```txt
-/misc/js/pa-XXXXXXXXXXXXXXXXXXXXX.js https://plausible.io/js/pa-XXXXXXXXXXXXXXXXXXXXX.js 200
+/misc/js/script.js https://plausible.io/js/pa-XXXXXXXXXXXXXXXXXXXXX.js 200
 /misc/api/event https://plausible.io/api/event 200
 ```
 
@@ -372,7 +372,7 @@ If you are hosting on Netlify, we have done the [main setup](https://plausible.i
    proxy_netlify = true
 ```
 
-With `script_id`, the page loads `/misc/js/pa-<id>.js` and calls `plausible.init({"endpoint":"/misc/api/event"})`. Without it, it loads `/misc/js/script.js` with `data-api`, as in v1.
+With `script_id`, the page loads `/misc/js/script.js` (the same public name as v1, from the module config) and calls `plausible.init({"endpoint":"/misc/api/event"})`. The `pa-` id appears only in `_redirects`. Without `script_id`, it loads `/misc/js/script.js` with `data-api`, as in v1.
 
 2 - Add the partial `plausible_redirects_netlify.html` in your `index.redir` file. So your final generated `_redirects` will take care of this proxying.
 
@@ -408,10 +408,10 @@ If you want outbound-links, use this line instead:
 /misc/api/event https://plausible.io/api/event 200
 ```
 
-With `script_id`, use these 2 lines instead (with your own id) :
+With `script_id`, use these 2 lines instead (the public path is generic ; put your own id only on the right-hand side) :
 
 ```txt
-/misc/js/pa-XXXXXXXXXXXXXXXXXXXXX.js https://plausible.io/js/pa-XXXXXXXXXXXXXXXXXXXXX.js 200
+/misc/js/script.js https://plausible.io/js/pa-XXXXXXXXXXXXXXXXXXXXX.js 200
 /misc/api/event https://plausible.io/api/event 200
 ```
 

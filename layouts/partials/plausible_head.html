@@ -12,7 +12,7 @@
     {{- $src := printf "https://%s/js/%s.js" $host site.Params.plausible.script_id }}
     {{- $options := dict }}
     {{- if site.Params.plausible.proxy_netlify }}
-        {{- $src = printf "/misc/js/%s.js" site.Params.plausible.script_id }}
+        {{- $src = printf "/misc/js/%s.js" site.Params.plausible_defaults.proxy_script }}
         {{- $options = merge $options (dict "endpoint" "/misc/api/event") }}
     {{- end }}
     {{- if site.Params.plausible.hash_based_routing }}

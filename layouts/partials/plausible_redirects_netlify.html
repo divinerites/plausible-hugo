@@ -1,10 +1,16 @@
 {{- if site.Params.plausible.script_id -}}
 
-{{/* --- v2 : redirections du script pa-<id>.js (si script_id) */}}
+{{/* --- v2 : redirections (si script_id) */}}
 {{- /* ----- */ -}}
 # Redirects for plausible.io & github.com/divinerites/plausible-hugo
 {{ $host := default "plausible.io" site.Params.plausible.selfhosted_domain -}}
+{{- if site.Params.plausible.proxy_netlify -}}
+{{/* --- v2 + proxy : public /misc/js/<proxy_script>.js, pa- id only on the target */}}
+{{- /* ----- */ -}}
+/misc/js/{{ site.Params.plausible_defaults.proxy_script }}.js https://{{ $host }}/js/{{ site.Params.plausible.script_id }}.js 200
+{{- else -}}
 /misc/js/{{ site.Params.plausible.script_id }}.js https://{{ $host }}/js/{{ site.Params.plausible.script_id }}.js 200
+{{- end }}
 /misc/api/event https://{{ $host }}/api/event 200
 
 {{- else -}}
